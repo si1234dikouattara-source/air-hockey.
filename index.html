@@ -236,6 +236,10 @@
           <span class="btn-title">DUO</span>
           <span class="btn-sub">À deux sur le même écran</span>
         </button>
+        <button class="btn" data-mode="tournament">
+          <span class="btn-title">TOURNOI</span>
+          <span class="btn-sub">3 matchs, robots de plus en plus forts</span>
+        </button>
         <button class="btn" data-mode="challenge">
           <span class="btn-title">DÉFI 60 s</span>
           <span class="btn-sub">Marquez un maximum de buts</span>
@@ -468,6 +472,8 @@
     scoreP1: 0,               // joueur du bas (rose)
     scoreP2: 0,               // joueur du haut (cyan) / robot
     challengeTime: CHALLENGE_TIME,
+    round: 1,                 // tournoi : match en cours (1 à 3)
+    tourContinue: false,
     serveTimer: 0,
     goalTimer: 0,
     shake: 0,
@@ -531,6 +537,7 @@
   };
 
   function aiParams() {
+    if (game.mode === 'tournament') return AI.params[['easy', 'normal', 'hard'][game.round - 1]] || AI.params.hard;
     const base = AI.params[game.difficulty] || AI.params.normal;
     if (game.mode === 'challenge') {
       const boost = Math.min(game.scoreP1 * 0.03, 0.4);
@@ -1016,6 +1023,8 @@
   }
 
   function startMatch(mode) {
+    if (mode === 'tournament' && !game.tourContinue) game.round = 1;
+    game.tourContinue = false;
     game.mode = mode;
     game.scoreP1 = 0;
     game.scoreP2 = 0;
@@ -1032,6 +1041,7 @@
     pauseBtn.classList.remove('hidden');
   }
 
+  const TOUR_NAMES = ['BRONZE', 'ARGENT', 'OR'];
   function endMatch() {
     game.state = 'over';
     game.message = null;
@@ -1039,6 +1049,7 @@
 
     let title;
     let sub;
+    let againText = 'Rejouer';
 
     if (game.mode === 'challenge') {
       title = 'DÉFI TERMINÉ';
@@ -1049,6 +1060,25 @@
         sub += '  ·  NOUVEAU RECORD !';
       }
       Sound.play(game.scoreP1 > 0 ? 'win' : 'lose');
+    } else if (game.mode === 'tournament') {
+      const won = game.scoreP1 > game.scoreP2;
+      const score = game.scoreP1 + '  —  ' + game.scoreP2;
+      if (won && game.round < 3) {
+        title = 'MATCH ' + game.round + ' GAGNÉ !';
+        sub = score + '  ·  Prochain : Robot ' + TOUR_NAMES[game.round];
+        game.round++;
+        game.tourContinue = true;
+        againText = 'Match suivant';
+      } else if (won) {
+        title = 'CHAMPION !';
+        sub = score + '  ·  Tournoi remporté';
+        againText = 'Nouveau tournoi';
+      } else {
+        title = 'ÉLIMINÉ';
+        sub = score + '  ·  Défaite au match ' + game.round + '/3';
+        againText = 'Nouveau tournoi';
+      }
+      Sound.play(won ? 'win' : 'lose');
     } else if (game.mode === 'duo') {
       title = game.scoreP1 > game.scoreP2 ? 'JOUEUR 1 GAGNE !' : 'JOUEUR 2 GAGNE !';
       sub = game.scoreP1 + '  —  ' + game.scoreP2;
@@ -1060,6 +1090,7 @@
       Sound.play(won ? 'win' : 'lose');
     }
 
+    document.getElementById('againBtn').textContent = againText;
     document.getElementById('endTitle').textContent = title;
     document.getElementById('endSub').textContent = sub;
     updateBestLabel();
@@ -1067,6 +1098,7 @@
   }
 
   function goMenu() {
+    game.tourContinue = false;
     game.state = 'menu';
     game.message = null;
     pauseBtn.classList.add('hidden');
@@ -1360,9 +1392,13 @@
       ctx.font = '700 10px "Segoe UI", system-ui, sans-serif';
       ctx.fillStyle = 'rgba(178, 200, 255, 0.8)';
       const l1 = game.mode === 'duo' ? 'JOUEUR 1' : 'VOUS';
-      const l2 = game.mode === 'duo' ? 'JOUEUR 2' : 'ROBOT';
+      const l2 = game.mode === 'duo' ? 'JOUEUR 2' : (game.mode === 'tournament' ? 'ROBOT ' + TOUR_NAMES[game.round - 1] : 'ROBOT');
       ctx.fillText(l1, W / 2 - 66, 18);
       ctx.fillText(l2, W / 2 + 66, 18);
+      if (game.mode === 'tournament') {
+        ctx.fillStyle = 'rgba(190, 212, 255, 0.85)';
+        ctx.fillText('MATCH ' + game.round + ' / 3', W / 2, 84);
+      }
     }
     ctx.restore();
   }
@@ -1542,6 +1578,7 @@
 
   document.getElementById('resumeBtn').addEventListener('click', resumeGame);
   document.getElementById('restartBtn').addEventListener('click', () => {
+    if (game.mode === 'tournament') game.tourContinue = true;
     Sound.play('click');
     startMatch(game.mode);
   });

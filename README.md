@@ -10,6 +10,7 @@ Jeu d'air hockey en HTML5, style néon. Un seul fichier, aucune dépendance, fon
 |------|-------------|
 | **Solo** | Contre le robot, 3 difficultés (facile, normal, difficile). Premier à 7 buts. |
 | **Duo** | À deux sur le même écran, en tactile. |
+| **Tournoi** | 3 matchs de suite (premier à 7 buts) contre Robot Bronze, Argent puis Or, de plus en plus forts. Une défaite vous élimine. |
 | **Défi 60 s** | Marquez un maximum de buts en 60 secondes. Le record est sauvegardé. |
 
 ## Commandes
@@ -69,7 +70,7 @@ Les constantes en haut du script (`index.html`) règlent le jeu : taille de la t
 
 ## Idées d'évolution
 
-- Mode tournoi et survie
+- Mode survie (le robot accélère à chaque but)
 - Obstacles sur la table
 
 ## Licence
