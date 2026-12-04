@@ -36,6 +36,9 @@ Quatre skins de maillet et de palet (Néon, Or, Vert, Violet), choisis dans le m
 
 ```
 index.html      Le jeu complet (HTML, CSS, JS)
+confidentialite.html  Politique de confidentialité
+conditions.html       Conditions d'utilisation
+ads.txt         Fichier AdSense
 icon.svg        Icône / favicon
 manifest.json   Installation sur téléphone (PWA légère)
 LICENSE         Licence MIT
