@@ -17,6 +17,16 @@ Jeu d'air hockey en HTML5, style néon. Un seul fichier, aucune dépendance, fon
 - **Souris / doigt** : faites glisser pour déplacer votre maillet.
 - **Bouton ⏸** : pause.
 
+## Power-ups
+
+Un bonus apparaît au milieu de la table toutes les 8 à 14 secondes. Il est activé quand un palet le touche, au profit du dernier joueur qui a touché ce palet.
+
+| Bonus | Effet |
+|-------|-------|
+| **×3** | 2 palets supplémentaires pendant 12 s |
+| **XL** | Maillet agrandi pendant 8 s |
+| **❄** | Palets ralentis pendant 6 s |
+
 ## Skins
 
 Quatre skins de maillet et de palet (Néon, Or, Vert, Violet), choisis dans le menu et mémorisés sur l'appareil.
@@ -59,7 +69,6 @@ Les constantes en haut du script (`index.html`) règlent le jeu : taille de la t
 
 ## Idées d'évolution
 
-- Power-ups (palets multiples, grand maillet)
 - Mode tournoi et survie
 - Obstacles sur la table
 
