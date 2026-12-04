@@ -17,6 +17,10 @@ Jeu d'air hockey en HTML5, style néon. Un seul fichier, aucune dépendance, fon
 - **Souris / doigt** : faites glisser pour déplacer votre maillet.
 - **Bouton ⏸** : pause.
 
+## Skins
+
+Quatre skins de maillet et de palet (Néon, Or, Vert, Violet), choisis dans le menu et mémorisés sur l'appareil.
+
 ## Fichiers
 
 ```
@@ -45,7 +49,7 @@ Ouvrez simplement `index.html` dans un navigateur. Aucune installation nécessai
 Le jeu fonctionne sans publicité. Plusieurs pistes, à combiner :
 
 - **Publicité (AdSense)** : un emplacement `<div id="ad-slot" hidden>` est déjà prévu dans `index.html`. Remplacez son contenu par votre code AdSense et retirez `hidden`. L'approbation n'est pas automatique, et une adresse en `github.io` est souvent refusée : un **nom de domaine personnalisé** augmente vos chances.
-- **Dons** : ajoutez un lien Ko-fi, Buy Me a Coffee ou GitHub Sponsors dans le menu.
+- **Dons** : dans `index.html`, renseignez `DONATE_URL` (ligne `const DONATE_URL = ''`) avec votre lien Ko-fi, Buy Me a Coffee ou GitHub Sponsors. Le bouton « Soutenir le jeu » apparaît alors dans le menu.
 - **itch.io** : publiez le jeu en HTML5 (zip contenant `index.html`) avec un prix libre.
 - **Vente directe** : proposez une version enrichie (skins, modes) ou le code source.
 
@@ -57,7 +61,6 @@ Les constantes en haut du script (`index.html`) règlent le jeu : taille de la t
 
 - Power-ups (palets multiples, grand maillet)
 - Mode tournoi et survie
-- Skins de maillets et de palets
 - Obstacles sur la table
 
 ## Licence

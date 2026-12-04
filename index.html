@@ -174,6 +174,10 @@
     box-shadow: 0 0 14px rgba(255, 45, 149, .35);
   }
 
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .chips.skins { margin-top: 0; flex-wrap: wrap; }
+  .chips.skins .chip { flex: 1 1 40%; }
+  a.donate { text-decoration: none; }
   .menu-foot { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 16px; }
   .best { font-size: 12px; color: rgba(190, 210, 255, .7); letter-spacing: .5px; }
   .hint { font-size: 11px; line-height: 1.5; color: rgba(160, 185, 235, .55); text-align: center; max-width: 290px; }
@@ -247,7 +251,18 @@
         </div>
       </div>
 
+      <div class="diff-block">
+        <div class="diff-label">Skin du maillet</div>
+        <div class="chips skins">
+          <button class="chip active" data-skin="neon" style="--c:#ff2d95"><span class="dot"></span>Néon</button>
+          <button class="chip" data-skin="or" style="--c:#ffc233"><span class="dot"></span>Or</button>
+          <button class="chip" data-skin="vert" style="--c:#39ff88"><span class="dot"></span>Vert</button>
+          <button class="chip" data-skin="violet" style="--c:#b46bff"><span class="dot"></span>Violet</button>
+        </div>
+      </div>
+
       <div class="menu-foot">
+        <a class="btn ghost donate" id="donateBtn" href="#" target="_blank" rel="noopener" hidden>☕ Soutenir le jeu</a>
         <button class="btn ghost sound-toggle" type="button">Son : activé</button>
         <div class="best" id="bestLabel">Défi 60 s : à vous de jouer</div>
         <div class="hint">Glissez votre doigt (ou la souris) pour déplacer le maillet. Premier à 7 buts.</div>
@@ -320,6 +335,27 @@
     cyanDark: '#0a5f74',
     white: '#f4f8ff'
   };
+
+  // Skins du maillet du joueur 1 et du palet
+  const SKINS = {
+    neon:   { c: '#ff2d95', d: '#7a0a3f', glow: 'rgba(125, 235, 255, 0.95)', puck: ['#ffffff', '#dff6ff', '#7ee7ff'] },
+    or:     { c: '#ffc233', d: '#7a5200', glow: 'rgba(255, 205, 90, 0.95)',  puck: ['#ffffff', '#fff3c4', '#ffd05a'] },
+    vert:   { c: '#39ff88', d: '#0a5a2c', glow: 'rgba(120, 255, 170, 0.95)', puck: ['#ffffff', '#eaffef', '#8dffb8'] },
+    violet: { c: '#b46bff', d: '#3d1478', glow: 'rgba(200, 150, 255, 0.95)', puck: ['#ffffff', '#f3e6ff', '#c79bff'] }
+  };
+  let puckSkin = SKINS.neon;
+  function applySkin(name) {
+    const sk = SKINS[name] || SKINS.neon;
+    COL.pink = sk.c;
+    COL.pinkDark = sk.d;
+    puckSkin = sk;
+    document.querySelectorAll('[data-skin]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.skin === name);
+    });
+  }
+
+  // Lien de don (Ko-fi, Buy Me a Coffee, GitHub Sponsors...) : laissez vide pour masquer le bouton
+  const DONATE_URL = '';
 
   const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
 
@@ -1078,12 +1114,12 @@
 
   function drawPuck() {
     ctx.save();
-    ctx.shadowColor = 'rgba(125, 235, 255, 0.95)';
+    ctx.shadowColor = puckSkin.glow;
     ctx.shadowBlur = 28;
     const g = ctx.createRadialGradient(puck.x - 6, puck.y - 6, 2, puck.x, puck.y, PUCK_R);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.55, '#dff6ff');
-    g.addColorStop(1, '#7ee7ff');
+    g.addColorStop(0, puckSkin.puck[0]);
+    g.addColorStop(0.55, puckSkin.puck[1]);
+    g.addColorStop(1, puckSkin.puck[2]);
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(puck.x, puck.y, PUCK_R, 0, Math.PI * 2);
@@ -1440,6 +1476,21 @@
   ============================================================ */
   updateDiffChips();
   updateSoundButtons();
+  // Skins + bouton de don
+  let savedSkin = 'neon';
+  try { savedSkin = localStorage.getItem('ah_skin') || 'neon'; } catch (e) {}
+  applySkin(savedSkin);
+  document.querySelectorAll('[data-skin]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      Sound.unlock();
+      Sound.play('click');
+      applySkin(btn.dataset.skin);
+      try { localStorage.setItem('ah_skin', btn.dataset.skin); } catch (e) {}
+    });
+  });
+  const donateBtn = document.getElementById('donateBtn');
+  if (DONATE_URL) { donateBtn.href = DONATE_URL; donateBtn.hidden = false; }
+
   updateBestLabel();
   resetRound();
   showScreen('menu');

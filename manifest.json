@@ -1,0 +1,15 @@
+{
+  "name": "Air Hockey Néon",
+  "short_name": "Air Hockey",
+  "description": "Jeu d'air hockey néon : solo contre le robot, à deux ou défi 60 secondes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
