@@ -1,0 +1,65 @@
+# 🏒 Air Hockey Néon
+
+Jeu d'air hockey en HTML5, style néon. Un seul fichier, aucune dépendance, fonctionne hors ligne, à la souris comme au tactile.
+
+**▶️ Jouer :** `https://si1234dikouattara-source.github.io/air-hockey/` *(après activation de GitHub Pages, voir ci-dessous)*
+
+## Modes de jeu
+
+| Mode | Description |
+|------|-------------|
+| **Solo** | Contre le robot, 3 difficultés (facile, normal, difficile). Premier à 7 buts. |
+| **Duo** | À deux sur le même écran, en tactile. |
+| **Défi 60 s** | Marquez un maximum de buts en 60 secondes. Le record est sauvegardé. |
+
+## Commandes
+
+- **Souris / doigt** : faites glisser pour déplacer votre maillet.
+- **Bouton ⏸** : pause.
+
+## Fichiers
+
+```
+index.html      Le jeu complet (HTML, CSS, JS)
+icon.svg        Icône / favicon
+manifest.json   Installation sur téléphone (PWA légère)
+LICENSE         Licence MIT
+.gitignore
+```
+
+## Lancer en local
+
+Ouvrez simplement `index.html` dans un navigateur. Aucune installation nécessaire.
+
+## Publier sur GitHub Pages
+
+1. Déposez tous les fichiers à la **racine** du dépôt.
+2. Allez dans **Settings → Pages**.
+3. Source : **Deploy from a branch**, branche `main`, dossier `/ (root)`.
+4. Enregistrez. Le jeu est en ligne sous 1 à 2 minutes.
+
+> Conseil : nommez le dépôt `air-hockey` (sans point final).
+
+## Monétisation
+
+Le jeu fonctionne sans publicité. Plusieurs pistes, à combiner :
+
+- **Publicité (AdSense)** : un emplacement `<div id="ad-slot" hidden>` est déjà prévu dans `index.html`. Remplacez son contenu par votre code AdSense et retirez `hidden`. L'approbation n'est pas automatique, et une adresse en `github.io` est souvent refusée : un **nom de domaine personnalisé** augmente vos chances.
+- **Dons** : ajoutez un lien Ko-fi, Buy Me a Coffee ou GitHub Sponsors dans le menu.
+- **itch.io** : publiez le jeu en HTML5 (zip contenant `index.html`) avec un prix libre.
+- **Vente directe** : proposez une version enrichie (skins, modes) ou le code source.
+
+## Personnalisation
+
+Les constantes en haut du script (`index.html`) règlent le jeu : taille de la table, rayon du palet et des maillets, score de victoire (`WIN_SCORE`), durée du défi (`CHALLENGE_TIME`), vitesse du robot, couleurs néon.
+
+## Idées d'évolution
+
+- Power-ups (palets multiples, grand maillet)
+- Mode tournoi et survie
+- Skins de maillets et de palets
+- Obstacles sur la table
+
+## Licence
+
+[MIT](LICENSE) : vous pouvez utiliser, modifier et vendre ce code en conservant la mention de licence.
