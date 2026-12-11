@@ -180,6 +180,7 @@
   .chips.skins { margin-top: 0; flex-wrap: wrap; }
   .chips.skins .chip { flex: 1 1 40%; }
   a.donate { text-decoration: none; }
+  .adbox { display:flex; justify-content:center; min-height:50px; max-width:100%; overflow:hidden; }
   .legal { font-size: 11px; color: rgba(160, 185, 235, .6); }
   .legal a { color: inherit; }
   .menu-foot { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 16px; }
@@ -272,6 +273,12 @@
       <div class="menu-foot">
         <a class="btn ghost donate" id="donateBtn" href="#" target="_blank" rel="noopener" hidden>☕ Soutenir le jeu</a>
         <button class="btn ghost sound-toggle" type="button">Son : activé</button>
+        <div class="adbox">
+          <script>
+            atOptions = { 'key' : '58360fe68bd2db00faba9ffc49d5286a', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/58360fe68bd2db00faba9ffc49d5286a"></script>
+        </div>
         <div class="legal"><a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions</a></div>
         <div class="best" id="bestLabel">Défi 60 s : à vous de jouer</div>
         <div class="hint">Glissez votre doigt (ou la souris) pour déplacer le maillet. Premier à 7 buts.</div>
@@ -309,10 +316,10 @@
 <!-- =====================================================================
      EMPLACEMENT PUBLICITAIRE (monétisation)
      ---------------------------------------------------------------------
-     1. Créez un compte adsterra et faites approuver votre site
+     1. Créez un compte Google AdSense et faites approuver votre site
         (GitHub Pages fonctionne, mais l'approbation n'est pas automatique).
      2. Une fois approuvé, remplacez le contenu de #ad-slot par votre
-        code <ins class="adsbygoogle"> fourni par Adsterra.
+        code <ins class="adsbygoogle"> fourni par AdSense.
      3. Vous pouvez aussi utiliser une autre régie publicitaire HTML5.
      Le bloc est masqué par défaut : le jeu fonctionne sans publicité.
 ====================================================================== -->
